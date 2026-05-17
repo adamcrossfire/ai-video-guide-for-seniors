@@ -1171,20 +1171,145 @@
       让画面里的<strong>「人物」</strong>慢慢<strong>「微笑、转头看向镜头」</strong>，背景<strong>「树叶轻轻飘动」</strong>，光线<strong>「柔和的傍晚阳光」</strong>。
     </div>
 
-    <h4 style="color:var(--primary);">方法 B：文字生成视频</h4>
-    <ol>
-      <li>豆包对话框里直接说："<strong>帮我生成一段视频：……</strong>"</li>
-      <li>它会跳出视频生成的面板</li>
-      <li>用下面的"四要素法"写描述：</li>
-    </ol>
+    <h4 style="color:var(--primary);">方法 B：文字生成视频（重点学这一招）</h4>
+    <p>这是真正的"用嘴拍电影"——一句话不写，AI 就给您一段画面。但<strong>怎么描述</strong>，直接决定生成出来好不好看。下面是循序渐进的三个层次。</p>
+
+    <h4 style="color:var(--secondary);">📐 入门层：六要素公式</h4>
+    <p>给 AI 写视频提示词，越具体越好。下面这六个要素，每写一个，画面就清晰一分：</p>
 
     <div class="prompt-box">
-      <strong>📋 视频生成模板（四要素法）：</strong><br>
-      <strong>① 场景：</strong>傍晚的胡同里，夕阳金色光线<br>
-      <strong>② 主角：</strong>一位 60 岁奶奶，穿蓝色围裙<br>
-      <strong>③ 动作：</strong>慢慢推着自行车走过，回头微笑<br>
-      <strong>④ 风格：</strong>温暖怀旧、电影感、4K 高清
+      <strong>📋 六要素公式</strong><br>
+      <strong>① 主体：</strong>谁/什么东西在画面里（要写清年龄、穿着、表情）<br>
+      <strong>② 场景：</strong>在哪里（具体地点+时间+氛围）<br>
+      <strong>③ 动作：</strong>主体在做什么（动作越细越好）<br>
+      <strong>④ 镜头：</strong>怎么"拍"（特写、远景、跟拍、推近……）<br>
+      <strong>⑤ 光线：</strong>什么光（晨光、夕阳、室内暖灯、阴天柔光）<br>
+      <strong>⑥ 风格：</strong>整体感觉（写实纪录、电影感、复古胶片、温暖治愈）
     </div>
+
+    <h3 style="color:var(--primary);font-size:20px;margin-top:18px;">❌ 反面例子（太笼统，AI 会"乱编"）</h3>
+    <div class="prompt-box" style="background:#fef5f4;border-left-color:#c0392b;">
+      <em>"一个老奶奶在做饭。"</em><br>
+      <span style="color:var(--muted);font-size:0.92em;">→ AI 不知道年龄、地点、是什么菜、什么光线，生成出来可能是西餐厅大厨，或者人脸变形。</span>
+    </div>
+
+    <h3 style="color:var(--secondary);font-size:20px;margin-top:14px;">✅ 正面例子（六要素齐全）</h3>
+    <div class="prompt-box" style="background:#e6fffa;border-left-color:#2c7a7b;">
+      <em>"<strong>一位 70 岁中国奶奶</strong>，<strong>穿藏青色对襟棉袄</strong>，<strong>在老式厨房的灶台前</strong>，<strong>正在用木勺搅拌一锅冒着热气的红烧肉</strong>。<strong>镜头从锅里慢慢推近到奶奶专注的脸</strong>。<strong>窗外是冬日上午柔和的侧光</strong>，<strong>厨房墙上贴着旧年画</strong>。整体<strong>温暖怀旧的胶片质感</strong>，<strong>像 90 年代家庭纪录片</strong>。"</em>
+    </div>
+
+    <p style="margin-top:10px;color:var(--muted);font-size:0.95em;">👉 对比一下您能感觉到——第二段写法 AI 一看就知道要什么样的画面，几乎不会跑偏。</p>
+
+    <h4 style="color:var(--secondary);margin-top:24px;">🎬 进阶层：5 个"专业镜头词"</h4>
+    <p>想让视频更像"专业拍的"，记住这 5 个词。把它们加到提示词里，画面立刻提一个档次：</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:0.95em;">
+      <thead>
+        <tr style="background:var(--primary-light);">
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">镜头词</th>
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">效果</th>
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">适合用在</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px;border:1px solid var(--border);"><strong>特写</strong></td>
+          <td style="padding:10px;border:1px solid var(--border);">画面占满人脸、手、物品</td>
+          <td style="padding:10px;border:1px solid var(--border);">情感传达、细节展示（如包饺子的手）</td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:10px;border:1px solid var(--border);"><strong>慢推</strong></td>
+          <td style="padding:10px;border:1px solid var(--border);">镜头慢慢靠近主体</td>
+          <td style="padding:10px;border:1px solid var(--border);">营造情绪、引人注意</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border:1px solid var(--border);"><strong>跟拍</strong></td>
+          <td style="padding:10px;border:1px solid var(--border);">镜头跟着主体移动</td>
+          <td style="padding:10px;border:1px solid var(--border);">人物走路、动态场景</td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:10px;border:1px solid var(--border);"><strong>俯拍</strong></td>
+          <td style="padding:10px;border:1px solid var(--border);">从上往下拍</td>
+          <td style="padding:10px;border:1px solid var(--border);">菜品、桌面、全景</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border:1px solid var(--border);"><strong>固定机位</strong></td>
+          <td style="padding:10px;border:1px solid var(--border);">镜头不动，看人物动</td>
+          <td style="padding:10px;border:1px solid var(--border);">稳定、纪录片风格</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4 style="color:var(--secondary);margin-top:24px;">💡 高阶层：3 个让画面"高级感"的秘密</h4>
+
+    <p><strong>秘密 1：光线词比形容词更有用</strong></p>
+    <p>不要写"漂亮的光线"，要写<strong>具体的光</strong>。AI 对光线非常敏感，光描述对了，画面立刻有质感：</p>
+    <div class="prompt-box">
+      <strong>🌅 光线词选词表</strong><br>
+      • <strong>晨曦金光</strong>（清晨 6-8 点暖黄色斜光）<br>
+      • <strong>正午顶光</strong>（明亮、对比强）<br>
+      • <strong>逆光剪影</strong>（背对光源，人物变剪影）<br>
+      • <strong>窗边侧光</strong>（家庭室内最温暖的光）<br>
+      • <strong>夕阳余晖</strong>（橙红色长光，最有故事感）<br>
+      • <strong>烛光暖意</strong>（点点暖光，怀旧）<br>
+      • <strong>阴天柔光</strong>（无阴影，肤色最好看）
+    </div>
+
+    <p style="margin-top:18px;"><strong>秘密 2：动作要"分两层"写</strong></p>
+    <p>AI 一次只能拍 5-10 秒，所以动作不能太多。写法是<strong>「主动作」+「微动作」</strong>：</p>
+    <div class="prompt-box" style="background:#fff8e7;border-left-color:#b7791f;">
+      ❌ 笼统："奶奶在做饭，然后包饺子，然后吃饭"（AI 会混乱）<br><br>
+      ✅ 分层：<br>
+      <strong>主动作：</strong>奶奶用擀面杖擀饺子皮<br>
+      <strong>微动作：</strong>她的手腕轻轻转动，面粉随着动作微微扬起，嘴角带着浅浅笑意
+    </div>
+
+    <p style="margin-top:18px;"><strong>秘密 3：用"参考风格"代替凭空描述</strong></p>
+    <p>AI 看过大量电影和摄影作品。直接告诉它"<strong>像 XXX 的风格</strong>"，比您描述半天都管用：</p>
+    <div class="prompt-box">
+      <strong>🎞️ 风格参考词（直接抄）</strong><br>
+      • <strong>「李子柒田园纪录片风格」</strong>→ 适合美食、生活、田园题材<br>
+      • <strong>「90 年代家庭老录像带质感」</strong>→ 适合怀旧故事<br>
+      • <strong>「央视纪录片质感」</strong>→ 适合人物故事、城市变迁<br>
+      • <strong>「日系小清新短片」</strong>→ 适合清淡、治愈题材<br>
+      • <strong>「胶片电影感、35mm 颗粒」</strong>→ 适合所有需要"高级感"的内容
+    </div>
+
+    <h4 style="color:var(--secondary);margin-top:24px;">🔧 实战：把六要素套进真实主题</h4>
+    <p>看一个完整的提示词是怎么"组装"出来的。主题：<strong>"我们那一代的春节"</strong>，要做 3 段 6 秒视频。</p>
+
+    <div class="prompt-box" style="background:#fef5f4;border-left-color:#c0392b;">
+      <strong>第 1 段（开场镜头）</strong><br>
+      <em>"<strong>1985 年的北方农村小院</strong>，<strong>大年三十傍晚</strong>，<strong>院子里挂着两个红灯笼</strong>，<strong>雪刚停</strong>，<strong>地上有零星红色鞭炮纸屑</strong>。<strong>固定机位远景</strong>，<strong>夕阳余晖映在雪地上</strong>。<strong>90 年代家庭老录像带质感，胶片颗粒感</strong>。"</em>
+    </div>
+
+    <div class="prompt-box" style="background:#fef5f4;border-left-color:#c0392b;margin-top:10px;">
+      <strong>第 2 段（细节特写）</strong><br>
+      <em>"<strong>一双布满皱纹的奶奶的手</strong>，<strong>正在用红纸剪窗花</strong>。<strong>主动作：剪刀慢慢沿着折叠的红纸边缘移动</strong>。<strong>微动作：纸屑轻轻飘落到桌面上</strong>。<strong>特写镜头</strong>，<strong>窗边侧光</strong>，<strong>怀旧暖黄色调</strong>。"</em>
+    </div>
+
+    <div class="prompt-box" style="background:#fef5f4;border-left-color:#c0392b;margin-top:10px;">
+      <strong>第 3 段（情感结尾）</strong><br>
+      <em>"<strong>一家三代人围坐在炕桌前吃年夜饭</strong>，<strong>桌上有饺子、红烧肉、鱼</strong>，<strong>奶奶给小孙子夹菜</strong>，<strong>小孙子笑着仰头</strong>。<strong>慢推镜头，从桌面推到奶奶慈祥的脸</strong>。<strong>暖黄色灯光下，窗外是夜色和远处零星烟花</strong>。<strong>李子柒田园纪录片风格</strong>。"</em>
+    </div>
+
+    <div class="tip" style="margin-top:18px;">
+      <strong>💡 关键心得：</strong>3 段视频拼起来就是一个完整故事——<strong>远景定氛围 → 特写带细节 → 慢推收情感</strong>。这是短视频界最经典的"<strong>三镜头结构</strong>"，专业导演也是这么拍的。
+    </div>
+
+    <h4 style="color:var(--secondary);margin-top:24px;">🚫 提示词里这些"坑"千万别踩</h4>
+    <ul>
+      <li>❌ <strong>不要写"高清、4K、超清"凑字数</strong>——豆包默认就是高清，写这些没用</li>
+      <li>❌ <strong>不要描述声音</strong>——AI 视频是无声的，写"鞭炮声、笑声"没意义，声音留给剪映加</li>
+      <li>❌ <strong>不要写真实明星名字</strong>——会被过滤；想要某种气质，描述"像知性优雅的 50 岁女演员"</li>
+      <li>❌ <strong>动作不要超过 2 个</strong>——一段 5-10 秒只能拍清 1-2 个动作，贪多 AI 会画崩</li>
+      <li>❌ <strong>不要在一段里换场景</strong>——"先在厨房，然后到客厅"——AI 做不到，要拆成两段分别生成</li>
+    </ul>
+
+    <div class="warn" style="margin-top:14px;">
+      <strong>⚠️ 重要原则：</strong>每段视频<strong>「一个场景、一个主体、一个动作」</strong>。想表达复杂故事，不是把一段写得很长，而是<strong>拆成多段分别生成，再用剪映拼起来</strong>。这是 AI 视频和真实拍摄最大的不同。
+    </div>
+
 
     <h3>第三招 🎤 让豆包配音</h3>
     <p>视频做好画面后，可以让豆包帮您把文案"念"出来：</p>
@@ -1220,28 +1345,28 @@
         <span class="quiz-progress"><span id="quiz4-progress">0 / 3</span></span>
       </div>
 
-      <div class="quiz-q" data-correct="1">
-        <div class="quiz-question">1. 文案模板里"30 秒""奶奶教孙子包饺子"这些信息有什么用？</div>
-        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>装饰用的，没什么用</button>
-        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>告诉 AI 视频时长和主题，AI 才能写出合适长度的内容</button>
-        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>是 AI 的密码</button>
-        <div class="quiz-feedback" data-correct-letter="B" data-explain="提示词里的具体信息越多，AI 写出来越精准。30 秒大概对应 80-100 字。"></div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">1. 下面哪一段视频提示词写得最好（生成出来效果会最好）？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>"一个老奶奶在做饭，画面要高清 4K"</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>"奶奶先在厨房，然后到客厅，然后到院子，做了好多事"</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>"70 岁奶奶穿藏青棉袄，在老厨房灶台前用木勺搅一锅红烧肉，镜头慢推到她的脸，窗边侧光，90 年代家庭录像带质感"</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="C 选项把六要素都写齐了：主体、场景、动作、镜头、光线、风格。A 选项太笼统 AI 会乱编；B 选项一段里塞了多个场景，AI 做不到。"></div>
       </div>
 
-      <div class="quiz-q" data-correct="2">
-        <div class="quiz-question">2. 用豆包生成视频时，"四要素法"指的是什么？</div>
-        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>红、黄、蓝、绿四种颜色</button>
-        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>春、夏、秋、冬四个季节</button>
-        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>场景、主角、动作、风格</button>
-        <div class="quiz-feedback" data-correct-letter="C" data-explain="按这四个要素写描述，AI 才知道您要什么样的画面。少一个都可能跑偏。"></div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">2. 关于 AI 视频提示词的"动作描写"，下面哪个说法正确？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>动作写得越多越好，让 AI 一次拍完所有内容</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>一段视频最多 1-2 个动作，可以分"主动作+微动作"两层写</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>动作和声音都要写清楚，包括"笑声、鞭炮声"</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="AI 一段只能拍 5-10 秒，动作多了会画崩。声音 AI 不管，留给剪映加。复杂故事要拆成多段分别生成。"></div>
       </div>
 
       <div class="quiz-q" data-correct="0">
-        <div class="quiz-question">3. 豆包写的文案不满意，怎么办最好？</div>
-        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>直接告诉它"太书面了，改得更口语点"，让它再写</button>
-        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>把 App 卸了重装</button>
-        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>必须自己手动改，不能让 AI 重写</button>
-        <div class="quiz-feedback" data-correct-letter="A" data-explain="AI 最大的优点就是可以反复改。把您的不满意明确说出来，它能改得更好。"></div>
+        <div class="quiz-question">3. 想让视频更有"高级感"，下面哪种做法最管用？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>用具体光线词（如"夕阳余晖""窗边侧光"）+ 风格参考（如"李子柒田园风格"）</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>反复写"高清、4K、超清、画质好"</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>写真实明星的名字，让 AI 模仿他们</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="光线词决定画面质感，风格参考让 AI 调用学过的电影感觉。「高清」是默认的，写了没用；明星名字会被过滤。"></div>
       </div>
 
       <div class="quiz-result" id="quiz4-result">

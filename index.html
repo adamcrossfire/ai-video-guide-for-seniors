@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c0392b">
+<meta name="format-detection" content="telephone=no">
+<title>用 AI 做短视频 —— 写给爸爸妈妈的入门指南</title>
+<style>
+  :root {
+    --primary: #c0392b;
+    --primary-light: #fdecea;
+    --secondary: #2c7a7b;
+    --secondary-light: #e6fffa;
+    --warn: #b7791f;
+    --warn-light: #fffaf0;
+    --text: #1a202c;
+    --muted: #4a5568;
+    --bg: #fdf8f3;
+    --card: #ffffff;
+    --border: #e2cdb8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Heiti SC", sans-serif;
+    /* 桌面默认字号；移动端通过媒体查询调整 */
+    font-size: 20px;
+    line-height: 1.85;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(192, 57, 43, 0.15);
+  }
+
+  /* 桌面端字号略大 */
+  @media (min-width: 900px) {
+    body { font-size: 22px; }
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 16px 90px; /* 底部预留浮动按钮空间 */
+  }
+
+  @media (min-width: 700px) {
+    .container { padding: 32px 28px 110px; }
+  }
+
+  header.hero {
+    text-align: center;
+    padding: 32px 20px 28px;
+    background: linear-gradient(135deg, #c0392b 0%, #e67e22 100%);
+    color: white;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(192, 57, 43, 0.2);
+  }
+
+  @media (min-width: 700px) {
+    header.hero {
+      padding: 48px 24px 36px;
+      border-radius: 20px;
+      margin-bottom: 36px;
+    }
+  }
+
+  header.hero h1 {
+    font-size: 28px;
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+
+  header.hero p {
+    font-size: 18px;
+    margin: 0;
+    opacity: 0.95;
+  }
+
+  @media (min-width: 700px) {
+    header.hero h1 { font-size: 38px; margin: 0 0 12px; }
+    header.hero p { font-size: 22px; }
+  }
+
+  .toc {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+
+  @media (min-width: 700px) {
+    .toc { border-radius: 16px; padding: 24px 28px; margin-bottom: 36px; }
+  }
+
+  .toc h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    color: var(--primary);
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+
+  .toc li {
+    margin: 10px 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 700px) {
+    .toc h2 { font-size: 26px; margin: 0 0 16px; }
+    .toc li { font-size: 22px; margin: 8px 0; }
+  }
+
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px dashed #aaa;
+    padding: 4px 0;
+  }
+
+  .toc a:hover, .toc a:active { color: var(--primary); }
+
+  section.card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    border: 1px solid #f0e2d0;
+  }
+
+  @media (min-width: 700px) {
+    section.card {
+      border-radius: 16px;
+      padding: 32px 32px 28px;
+      margin-bottom: 28px;
+    }
+  }
+
+  section.card h2 {
+    font-size: 22px;
+    color: var(--primary);
+    margin: 0 0 8px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary-light);
+    line-height: 1.4;
+  }
+
+  section.card h3 {
+    font-size: 19px;
+    color: var(--secondary);
+    margin: 22px 0 10px;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 700px) {
+    section.card h2 { font-size: 30px; padding-bottom: 12px; }
+    section.card h3 { font-size: 25px; margin: 28px 0 12px; }
+  }
+
+  section.card p { margin: 12px 0; }
+
+  .lead {
+    font-size: 18px;
+    color: var(--muted);
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary);
+    margin: 14px 0 18px;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 700px) {
+    .lead { font-size: 23px; padding: 14px 18px; border-left-width: 6px; margin: 16px 0 22px; }
+  }
+
+  .analogy {
+    background: var(--secondary-light);
+    border-left: 6px solid var(--secondary);
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 18px 0;
+  }
+
+  .analogy strong { color: var(--secondary); }
+
+  .tip {
+    background: var(--warn-light);
+    border-left: 6px solid var(--warn);
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 18px 0;
+  }
+
+  .tip strong { color: var(--warn); }
+
+  ul, ol { padding-left: 22px; }
+  @media (min-width: 700px) { ul, ol { padding-left: 28px; } }
+  li { margin: 8px 0; }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 20px 0;
+  }
+
+  @media (min-width: 700px) {
+    .app-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .app-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fffdf8;
+  }
+
+  @media (min-width: 700px) {
+    .app-card { border-radius: 14px; padding: 20px; }
+  }
+
+  .app-card h4 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (min-width: 700px) {
+    .app-card h4 { font-size: 24px; gap: 10px; }
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 14px;
+    background: var(--primary);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: normal;
+  }
+
+  @media (min-width: 700px) {
+    .badge { font-size: 18px; padding: 2px 12px; }
+  }
+
+  .badge.green { background: var(--secondary); }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 10px 12px 10px 48px;
+    margin: 10px 0;
+    background: #fffdf8;
+    border-radius: 10px;
+    border: 1px solid #f0e2d0;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 700px) {
+    .steps li { padding: 10px 10px 10px 56px; }
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  @media (min-width: 700px) {
+    .steps li::before {
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      font-size: 20px;
+    }
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  @media (min-width: 700px) {
+    .compare { grid-template-columns: 1fr 1fr; }
+  }
+
+  .bad, .good {
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 700px) {
+    .bad, .good { padding: 16px 18px; font-size: 21px; }
+  }
+
+  .bad {
+    background: #fdecea;
+    border: 2px solid #f5b7b1;
+  }
+
+  .good {
+    background: #e6fffa;
+    border: 2px solid #81e6d9;
+  }
+
+  .bad strong { color: #c0392b; }
+  .good strong { color: #2c7a7b; }
+
+  .warn-section {
+    background: #fff5f5;
+    border: 2px solid #fc8181;
+  }
+
+  .warn-section h2 {
+    color: #c53030 !important;
+    border-bottom-color: #fed7d7 !important;
+  }
+
+  .check-list li {
+    list-style: none;
+    padding: 6px 0 6px 38px;
+    position: relative;
+  }
+
+  .check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 28px;
+    height: 28px;
+    background: var(--secondary);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+  }
+
+  .x-list li {
+    list-style: none;
+    padding: 6px 0 6px 38px;
+    position: relative;
+  }
+
+  .x-list li::before {
+    content: "✗";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 28px;
+    height: 28px;
+    background: #c0392b;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    padding: 24px 12px 0;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 700px) {
+    footer { font-size: 18px; padding: 30px 16px 0; }
+  }
+
+  .big-quote {
+    font-size: 20px;
+    text-align: center;
+    padding: 18px 16px;
+    background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+    border-radius: 12px;
+    margin: 18px 0;
+    color: var(--text);
+    font-weight: bold;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 700px) {
+    .big-quote { font-size: 26px; padding: 24px; border-radius: 14px; margin: 20px 0; }
+  }
+
+  /* 提示词示例框 —— 像聊天对话气泡的样式 */
+  .prompt-box {
+    background: #f7fafc;
+    border: 1px solid #cbd5e0;
+    border-left: 5px solid var(--secondary);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-family: "PingFang SC", "Microsoft YaHei", monospace;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #2d3748;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  @media (min-width: 700px) {
+    .prompt-box { font-size: 19px; padding: 16px 20px; }
+  }
+
+  .prompt-box .label {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    font-size: 14px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-family: inherit;
+  }
+
+  @media (min-width: 700px) {
+    .prompt-box .label { font-size: 16px; }
+  }
+
+  .formula {
+    background: linear-gradient(135deg, #fef5e7 0%, #fef9e7 100%);
+    border: 2px dashed #d69e2e;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: center;
+    color: #744210;
+    font-weight: 600;
+  }
+
+  @media (min-width: 700px) {
+    .formula { font-size: 22px; padding: 20px 24px; }
+  }
+
+  .formula .plus {
+    color: #d69e2e;
+    margin: 0 6px;
+    font-weight: bold;
+  }
+
+  details.example {
+    background: #fffdf8;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    cursor: pointer;
+  }
+
+  details.example summary {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 18px;
+    list-style: none;
+    padding: 4px 0;
+    user-select: none;
+  }
+
+  details.example summary::before {
+    content: "▶ ";
+    color: var(--primary);
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  details.example[open] summary::before {
+    content: "▼ ";
+  }
+
+  details.example[open] summary {
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 10px;
+  }
+
+  @media (min-width: 700px) {
+    details.example summary { font-size: 20px; }
+  }
+
+  /* 小测验组件样式 */
+  .quiz {
+    background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+    border: 2px solid var(--secondary);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin: 28px 0 8px;
+  }
+
+  @media (min-width: 700px) {
+    .quiz { padding: 24px 26px; }
+  }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--secondary);
+    border: none;
+    padding: 0;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-header h3 { font-size: 24px; }
+  }
+
+  .quiz-progress {
+    font-size: 14px;
+    color: var(--muted);
+    background: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e0;
+  }
+
+  .quiz-intro {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 6px 0 16px;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-intro { font-size: 18px; }
+  }
+
+  .quiz-q {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 16px 8px;
+    margin: 14px 0;
+    border: 1px solid #cbd5e0;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-q { padding: 18px 20px 10px; }
+  }
+
+  .quiz-q .q-text {
+    font-weight: bold;
+    font-size: 17px;
+    color: var(--text);
+    margin: 0 0 12px;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-q .q-text { font-size: 19px; }
+  }
+
+  .quiz-q .q-num {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    margin-right: 8px;
+    font-size: 15px;
+    vertical-align: middle;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 10px;
+  }
+
+  .quiz-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #fafafa;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1.6;
+    transition: all 0.15s;
+    color: var(--text);
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-opt { font-size: 18px; padding: 14px 16px; }
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--secondary);
+    background: #f0fff4;
+  }
+
+  .quiz-opt:disabled {
+    cursor: default;
+  }
+
+  .quiz-opt .opt-letter {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: var(--text);
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .quiz-opt.correct {
+    border-color: #38a169;
+    background: #c6f6d5;
+  }
+
+  .quiz-opt.correct .opt-letter {
+    background: #38a169;
+    color: white;
+  }
+
+  .quiz-opt.wrong {
+    border-color: #e53e3e;
+    background: #fed7d7;
+  }
+
+  .quiz-opt.wrong .opt-letter {
+    background: #e53e3e;
+    color: white;
+  }
+
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.7;
+    display: none;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-feedback { font-size: 17px; padding: 14px 18px; }
+  }
+
+  .quiz-feedback.show { display: block; }
+
+  .quiz-feedback.right {
+    background: #c6f6d5;
+    border-left: 5px solid #38a169;
+    color: #22543d;
+  }
+
+  .quiz-feedback.wrong-fb {
+    background: #fed7d7;
+    border-left: 5px solid #e53e3e;
+    color: #742a2a;
+  }
+
+  .quiz-feedback strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-feedback strong { font-size: 18px; }
+  }
+
+  .quiz-result {
+    text-align: center;
+    padding: 18px;
+    background: white;
+    border-radius: 12px;
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--muted);
+    display: none;
+    border: 1px dashed var(--secondary);
+  }
+
+  .quiz-result.show { display: block; }
+
+  .quiz-result .score {
+    font-size: 24px;
+    color: var(--secondary);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  @media (min-width: 700px) {
+    .quiz-result { font-size: 19px; }
+    .quiz-result .score { font-size: 28px; }
+  }
+
+  .quiz-retry {
+    margin-top: 10px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .quiz-retry:active { transform: scale(0.95); }
+
+  /* 字号微调按钮 —— 让长辈可以一键放大 */
+  .font-toggle {
+    position: fixed;
+    right: 12px;
+    bottom: 16px;
+    display: flex;
+    gap: 6px;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    padding: 6px;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid var(--border);
+  }
+
+  .font-toggle button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .font-toggle button:active { transform: scale(0.92); }
+  .font-toggle .a-big { font-size: 22px; }
+  .font-toggle .a-small { font-size: 14px; }
+
+  /* 字号放大模式 */
+  body.font-large { font-size: 24px; }
+  body.font-xlarge { font-size: 28px; }
+
+  @media (min-width: 900px) {
+    body.font-large { font-size: 26px; }
+    body.font-xlarge { font-size: 30px; }
+  }
+
+  /* 回到顶部按钮 */
+  .back-top {
+    position: fixed;
+    left: 12px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 100;
+    display: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .back-top.visible { display: block; }
+  .back-top:active { transform: scale(0.92); }
+
+  @media print {
+    body { background: white; font-size: 14px; }
+    .container { padding: 0; max-width: 100%; }
+    header.hero { background: #c0392b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section.card { box-shadow: none; page-break-inside: avoid; border: 1px solid #ccc; }
+    .font-toggle, .back-top { display: none !important; }
+  }
+
+  /* 暗色模式适配（系统级深色） */
+  @media (prefers-color-scheme: dark) {
+    /* 长辈普遍习惯白底，保留浅色风格不跟随系统深色 */
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <h1>用 AI 做短视频</h1>
+    <p>—— 写给爸爸妈妈的入门指南 ——</p>
+    <p style="font-size:16px;margin-top:10px;opacity:0.9;">完全免费 · 不用 VPN · 手机上就能做</p>
+  </header>
+
+  <!-- 字号切换 -->
+  <div class="font-toggle" aria-label="字号切换">
+    <span class="label">字号：</span>
+    <button onclick="setFont('')" aria-label="标准字号">标准</button>
+    <button onclick="setFont('font-large')" aria-label="大号字">大</button>
+    <button onclick="setFont('font-xlarge')" aria-label="特大字">特大</button>
+  </div>
+
+  <nav class="toc" aria-label="目录">
+    <h2>📖 目录</h2>
+    <ol>
+      <li><a href="#part1">第一课：短视频到底是什么？为什么 AI 能做？</a></li>
+      <li><a href="#part2">第二课：要用的工具（豆包+剪映，全免费）</a></li>
+      <li><a href="#part3">第三课：选题——拍什么内容大家爱看？</a></li>
+      <li><a href="#part4">第四课：用豆包写文案、生成视频片段</a></li>
+      <li><a href="#part5">第五课：用剪映拼接、配音、加字幕</a></li>
+      <li><a href="#part6">第六课：⚠️ 注意事项（一定要看）</a></li>
+      <li><a href="#part7">第七课：发布到抖音和视频号</a></li>
+    </ol>
+  </nav>
+
+  <!-- 第一课 -->
+  <section class="card" id="part1">
+    <h2>第一课：短视频到底是什么？为什么 AI 能做？</h2>
+
+    <div class="lead">
+      简单一句话：现在用一部手机+几个免费 App，您一个人就能做出像电视里那样的小视频。
+    </div>
+
+    <h3>📱 什么是短视频？</h3>
+    <p>就是您在抖音、视频号里刷到的那种<strong>几十秒的小视频</strong>——比如做菜的、跳舞的、讲故事的、风景的。这些视频以前要专业团队拍，现在普通人用手机就能做。</p>
+
+    <h3>🤖 AI 怎么帮我们？</h3>
+    <p>AI 能帮我们做<strong>三件最难的事</strong>：</p>
+    <ul>
+      <li>✍️ <strong>写台词</strong>：您只要告诉 AI 想拍什么，它就帮您写一段顺口的文案</li>
+      <li>🎬 <strong>生成画面</strong>：不用自己拍，AI 能根据一张照片或几句话，<strong>变出一段 5 秒的视频画面</strong></li>
+      <li>🎤 <strong>配音念稿</strong>：AI 用好听的男声/女声把您写的稿子念出来，不用自己开口</li>
+    </ul>
+
+    <div class="analogy">
+      <strong>打个比方：</strong>过去拍一个视频，要有摄影师、配音员、编剧；现在 AI 一个人就把这三个工作全替您干了，您只需要当"总导演"——告诉它要什么。
+    </div>
+
+    <h3>🎯 学完这份指南，您能做出什么？</h3>
+    <p>大概是这样的视频：</p>
+    <ul>
+      <li>📜 一段 30 秒的<strong>怀旧故事</strong>（比如"我们那一代的春节"）</li>
+      <li>🍲 一段 20 秒的<strong>家常菜介绍</strong>（自己拍菜+AI 配音讲做法）</li>
+      <li>🌸 一段 15 秒的<strong>风景片段</strong>（一张照片让它动起来）</li>
+      <li>👶 一段<strong>给孙辈的祝福视频</strong>（生日、过年都能用）</li>
+    </ul>
+
+    <div class="tip">
+      <strong>💡 安心点：</strong>本指南介绍的工具全部<strong>免费</strong>，<strong>不需要 VPN</strong>，国内手机直接下载就能用。
+    </div>
+
+    <!-- 第一课 测验 -->
+    <div class="quiz" id="quiz1">
+      <div class="quiz-header">
+        <span class="quiz-title">📝 第一课小测验</span>
+        <span class="quiz-progress"><span id="quiz1-progress">0 / 3</span></span>
+      </div>
+
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. 关于用 AI 做短视频，下面说法<strong>正确</strong>的是？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>必须自己会拍摄、会剪辑才能做</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>AI 可以帮我们写文案、生成画面、配音</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>需要花钱买专业摄影设备</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="AI 的强项就是替我们干这三件最难的事，让普通人也能做视频。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">2. 本指南介绍的工具需要 VPN 吗？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>不需要，全部国内免费工具</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>需要装 VPN 才能用</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>部分需要付费会员</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="豆包、剪映都是国内 App，应用商店直接下载就能用，完全免费。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">3. 用 AI 做短视频，我们的角色是什么？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>摄影师</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>配音员</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>总导演——告诉 AI 我们要什么</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="AI 替您干活，您当导演——决定主题、风格、内容，把握方向。"></div>
+      </div>
+
+      <div class="quiz-result" id="quiz1-result">
+        <div class="score"></div>
+        <div class="comment"></div>
+        <button class="retry-btn" onclick="retryQuiz('quiz1')">再做一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二课 -->
+  <section class="card" id="part2">
+    <h2>第二课：要用的工具（豆包+剪映，全免费）</h2>
+
+    <div class="lead">
+      我们只需要装两个 App，都是字节跳动（抖音的母公司）出的，免费、好上手。
+    </div>
+
+    <h3>📲 第一个：豆包 App</h3>
+    <p><strong>干什么用：</strong>写文案、生成 AI 视频画面、配音。</p>
+    <p><strong>怎么下载：</strong>打开手机应用商店（华为应用市场 / 小米应用商店 / 苹果 App Store），搜索<strong>「豆包」</strong>，认准下面这个图标的官方版：</p>
+    <ul>
+      <li>开发者写的是"<strong>北京春田知韵科技</strong>"或"<strong>字节跳动</strong>"</li>
+      <li>图标是一个橙黄色卡通豆子</li>
+    </ul>
+
+    <div class="tip">
+      <strong>💡 第一次打开：</strong>用手机号登录就行，<strong>不用付费</strong>。问到要不要开通会员，<strong>都先点"暂不开通"</strong>，免费功能就够用。
+    </div>
+
+    <h3>🎬 第二个：剪映 App</h3>
+    <p><strong>干什么用：</strong>把豆包生成的几个视频片段<strong>拼接</strong>起来，加字幕、加背景音乐。</p>
+    <p><strong>怎么下载：</strong>同样在应用商店搜<strong>「剪映」</strong>，开发者是"<strong>深圳脸萌</strong>"或"<strong>字节跳动</strong>"。</p>
+
+    <div class="tip">
+      <strong>💡 提醒：</strong>剪映里有些功能（比如某些特效）要会员，但我们用到的<strong>基础剪辑、字幕、配乐全部免费</strong>。
+    </div>
+
+    <h3>📋 工具对照表</h3>
+    <table style="width:100%;border-collapse:collapse;margin:14px 0;">
+      <thead>
+        <tr style="background:var(--primary-light);">
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">App</th>
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">我们用它做</th>
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">收费吗</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px;border:1px solid var(--border);"><strong>豆包</strong></td>
+          <td style="padding:10px;border:1px solid var(--border);">写文案、生成 5 秒 AI 视频、AI 配音</td>
+          <td style="padding:10px;border:1px solid var(--border);">免费<br><span style="font-size:0.9em;color:var(--muted);">每天有免费额度</span></td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:10px;border:1px solid var(--border);"><strong>剪映</strong></td>
+          <td style="padding:10px;border:1px solid var(--border);">拼接片段、加字幕、配背景音乐</td>
+          <td style="padding:10px;border:1px solid var(--border);">基础功能免费</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <strong>⚠️ 注意：</strong>豆包每天免费生成 AI 视频<strong>普通画质大约 5 条、高清画质大约 2 条</strong>。所以做一个完整视频，最好<strong>提前想好</strong>要哪几段，不要乱试浪费额度。
+    </div>
+
+    <!-- 第二课 测验 -->
+    <div class="quiz" id="quiz2">
+      <div class="quiz-header">
+        <span class="quiz-title">📝 第二课小测验</span>
+        <span class="quiz-progress"><span id="quiz2-progress">0 / 3</span></span>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">1. 豆包 App 主要用来做什么？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>剪辑视频、加字幕</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>打电话、发短信</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>写文案、生成 AI 视频片段、AI 配音</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="豆包负责「内容生产」——写、画、念；剪映负责「拼接和加工」。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">2. 第一次打开豆包，提示开通会员怎么办？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>必须开通才能用</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>点"暂不开通"，免费功能就够用</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>关掉 App 不用了</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="免费额度足够初学者用，先不付费，用熟了再考虑要不要会员。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. 豆包每天免费生成 AI 视频，下面哪个说法对？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>有每日额度，普通画质约 5 条、高清约 2 条</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>完全无限制，想生成多少都行</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>每次生成都要付费 5 元</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="所以生成前要想好提示词，别浪费额度。第二天会重置。"></div>
+      </div>
+
+      <div class="quiz-result" id="quiz2-result">
+        <div class="score"></div>
+        <div class="comment"></div>
+        <button class="retry-btn" onclick="retryQuiz('quiz2')">再做一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三课 -->
+  <section class="card" id="part3">
+    <h2>第三课：选题——拍什么内容大家爱看？</h2>
+
+    <div class="lead">
+      做视频前最重要的一步：<strong>想清楚要给谁看、讲什么</strong>。选对题，事半功倍。
+    </div>
+
+    <h3>🎯 适合长辈做、又有人看的 5 类选题</h3>
+
+    <ol>
+      <li><strong>怀旧故事类</strong> ——"我们那个年代的春节/学校/工厂"<br>
+      <span style="color:var(--muted);">观众：同龄人共鸣、年轻人觉得新鲜</span></li>
+
+      <li><strong>家常菜/手艺类</strong> ——"奶奶的红烧肉做法""老式手工馒头"<br>
+      <span style="color:var(--muted);">观众：所有人都爱看吃的</span></li>
+
+      <li><strong>家庭生活类</strong> ——"今天我和老伴做了什么""退休生活"<br>
+      <span style="color:var(--muted);">观众：温暖治愈，亲友最爱看</span></li>
+
+      <li><strong>风景/旅游类</strong> ——把照片做成动起来的小片<br>
+      <span style="color:var(--muted);">观众：朋友圈、亲戚都喜欢</span></li>
+
+      <li><strong>生活智慧类</strong> ——"省钱小妙招""老人健康提醒"<br>
+      <span style="color:var(--muted);">观众：实用，转发率高</span></li>
+    </ol>
+
+    <h3>📝 选题的三个标准</h3>
+    <div class="prompt-box">
+      <strong>问自己三个问题：</strong>
+      <ol style="margin:8px 0 0;padding-left:22px;">
+        <li><strong>我熟吗？</strong>——讲自己熟悉的，AI 写的稿才有真情实感</li>
+        <li><strong>有画面吗？</strong>——能想到具体场景，AI 才好生成视频</li>
+        <li><strong>谁会看？</strong>——目标观众是子女、同龄人、还是孙辈？</li>
+      </ol>
+    </div>
+
+    <h3>❌ 不建议的选题</h3>
+    <ul>
+      <li>🚫 <strong>评论时政/国际新闻</strong>——容易违规、被限流</li>
+      <li>🚫 <strong>医疗建议/养生治病</strong>——平台审核严，容易被判违规</li>
+      <li>🚫 <strong>炫富/对比比较</strong>——容易引来负面评论</li>
+      <li>🚫 <strong>过于私密的家事</strong>——保护好家人隐私</li>
+    </ul>
+
+    <div class="tip">
+      <strong>💡 建议：</strong>先从<strong>「怀旧故事」</strong>或<strong>「家常菜」</strong>开始练手，这两类最容易做、又有人看。
+    </div>
+
+    <!-- 第三课 测验 -->
+    <div class="quiz" id="quiz3">
+      <div class="quiz-header">
+        <span class="quiz-title">📝 第三课小测验</span>
+        <span class="quiz-progress"><span id="quiz3-progress">0 / 3</span></span>
+      </div>
+
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. 下面哪个选题最适合长辈初学者做第一个视频？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>分析国际经济形势</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>讲一段自己年轻时的春节回忆</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>推荐治疗某种疾病的偏方</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="怀旧故事自己熟、有情感、不违规，最适合初学者。A 题太大不好把握，C 题容易因为医疗内容被平台限流。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">2. 选题要问自己的"三个问题"是什么？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>我熟吗？有画面吗？谁会看？</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>赚钱吗？火吗？竞争大吗？</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>难做吗？要多久？要花钱吗？</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="熟悉才有真情实感、有画面 AI 才好做、想清观众内容才精准。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">3. 下面哪个内容平台审核最严，不建议做？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>讲家常菜做法</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>分享退休生活</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>推荐治病偏方/养生方法</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="医疗、养生类内容平台审核最严，容易被判违规甚至封号，初学者尽量回避。"></div>
+      </div>
+
+      <div class="quiz-result" id="quiz3-result">
+        <div class="score"></div>
+        <div class="comment"></div>
+        <button class="retry-btn" onclick="retryQuiz('quiz3')">再做一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四课 -->
+  <section class="card" id="part4">
+    <h2>第四课：用豆包写文案、生成视频片段</h2>
+
+    <div class="lead">
+      这是最关键的一课。学会三招：<strong>让豆包写稿、让豆包配音、让豆包"画"视频</strong>。
+    </div>
+
+    <h3>第一招 ✍️ 让豆包写文案</h3>
+    <p>打开豆包 App → 在底下输入框直接打字提问。给您一个万能模板：</p>
+
+    <div class="prompt-box">
+      <strong>📋 文案模板：</strong><br>
+      帮我写一段<strong>「30 秒」</strong>的抖音短视频文案，主题是<strong>「奶奶教孙子包饺子」</strong>，要求：<br>
+      1. 语气温暖、像奶奶在唠家常<br>
+      2. 开头第一句要抓人，让人不划走<br>
+      3. 中间讲 2-3 个温暖小细节<br>
+      4. 结尾留一句金句或感叹<br>
+      5. 总字数控制在 80-100 字
+    </div>
+
+    <p><strong>把上面这段直接复制粘贴到豆包，把「30 秒」「奶奶教孙子包饺子」换成您自己的主题即可。</strong></p>
+
+    <div class="tip">
+      <strong>💡 改稿小技巧：</strong>豆包第一次写的稿如果不满意，直接对它说："<strong>太书面了，改得更口语一点</strong>"或者"<strong>太长了，缩到 60 字</strong>"。它会自动改。
+    </div>
+
+    <h3>第二招 🎬 让豆包生成视频片段</h3>
+    <p>豆包里有两种生成视频的方法：</p>
+
+    <h4 style="color:var(--primary);">方法 A：照片动起来（最简单）</h4>
+    <ol>
+      <li>打开豆包，点底部输入框旁的<strong>「+」号</strong></li>
+      <li>选<strong>「图片动起来」</strong>或<strong>「照片动起来」</strong></li>
+      <li>从相册选一张静态照片（比如老照片、风景照）</li>
+      <li>用一句话告诉它要怎么动：</li>
+    </ol>
+
+    <div class="prompt-box">
+      <strong>📋 动效模板：</strong><br>
+      让画面里的<strong>「人物」</strong>慢慢<strong>「微笑、转头看向镜头」</strong>，背景<strong>「树叶轻轻飘动」</strong>，光线<strong>「柔和的傍晚阳光」</strong>。
+    </div>
+
+    <h4 style="color:var(--primary);">方法 B：文字生成视频</h4>
+    <ol>
+      <li>豆包对话框里直接说："<strong>帮我生成一段视频：……</strong>"</li>
+      <li>它会跳出视频生成的面板</li>
+      <li>用下面的"四要素法"写描述：</li>
+    </ol>
+
+    <div class="prompt-box">
+      <strong>📋 视频生成模板（四要素法）：</strong><br>
+      <strong>① 场景：</strong>傍晚的胡同里，夕阳金色光线<br>
+      <strong>② 主角：</strong>一位 60 岁奶奶，穿蓝色围裙<br>
+      <strong>③ 动作：</strong>慢慢推着自行车走过，回头微笑<br>
+      <strong>④ 风格：</strong>温暖怀旧、电影感、4K 高清
+    </div>
+
+    <h3>第三招 🎤 让豆包配音</h3>
+    <p>视频做好画面后，可以让豆包帮您把文案"念"出来：</p>
+    <ol>
+      <li>把第一招写好的文案复制下来</li>
+      <li>在豆包对话框说："<strong>请用温暖的女声/男声把这段念出来</strong>"</li>
+      <li>它会生成一段语音，点<strong>"下载"</strong>保存到手机</li>
+    </ol>
+
+    <div class="tip">
+      <strong>💡 配音风格关键词：</strong>
+      <ul style="margin:6px 0 0;">
+        <li><strong>温暖女声</strong>——适合家庭、怀旧类</li>
+        <li><strong>低沉男声</strong>——适合故事、纪录片类</li>
+        <li><strong>活泼少女</strong>——适合美食、生活类</li>
+        <li><strong>磁性大叔</strong>——适合人生感悟类</li>
+      </ul>
+    </div>
+
+    <h3>📦 整个流程串起来</h3>
+    <div class="prompt-box" style="background:#fff8e7;border-left-color:#b7791f;">
+      <strong>完整流程举例（做一个"奶奶包饺子"视频）：</strong><br>
+      <strong>步骤 1：</strong>豆包写文案 → 复制保存<br>
+      <strong>步骤 2：</strong>豆包生成 3 段视频片段（一段奶奶在厨房、一段包饺子的手、一段全家吃饺子）<br>
+      <strong>步骤 3：</strong>豆包给文案配音 → 下载语音文件<br>
+      <strong>步骤 4：</strong>下一课用剪映把上面这些拼起来<br>
+    </div>
+
+    <!-- 第四课 测验 -->
+    <div class="quiz" id="quiz4">
+      <div class="quiz-header">
+        <span class="quiz-title">📝 第四课小测验</span>
+        <span class="quiz-progress"><span id="quiz4-progress">0 / 3</span></span>
+      </div>
+
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. 文案模板里"30 秒""奶奶教孙子包饺子"这些信息有什么用？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>装饰用的，没什么用</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>告诉 AI 视频时长和主题，AI 才能写出合适长度的内容</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>是 AI 的密码</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="提示词里的具体信息越多，AI 写出来越精准。30 秒大概对应 80-100 字。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">2. 用豆包生成视频时，"四要素法"指的是什么？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>红、黄、蓝、绿四种颜色</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>春、夏、秋、冬四个季节</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>场景、主角、动作、风格</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="按这四个要素写描述，AI 才知道您要什么样的画面。少一个都可能跑偏。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. 豆包写的文案不满意，怎么办最好？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>直接告诉它"太书面了，改得更口语点"，让它再写</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>把 App 卸了重装</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>必须自己手动改，不能让 AI 重写</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="AI 最大的优点就是可以反复改。把您的不满意明确说出来，它能改得更好。"></div>
+      </div>
+
+      <div class="quiz-result" id="quiz4-result">
+        <div class="score"></div>
+        <div class="comment"></div>
+        <button class="retry-btn" onclick="retryQuiz('quiz4')">再做一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第五课 -->
+  <section class="card" id="part5">
+    <h2>第五课：用剪映拼接、配音、加字幕</h2>
+
+    <div class="lead">
+      豆包做出了一堆视频片段和配音，下面用剪映把它们组装起来。
+    </div>
+
+    <h3>📲 剪映的基本操作流程</h3>
+
+    <h4 style="color:var(--primary);">第 1 步：新建项目导入素材</h4>
+    <ol>
+      <li>打开剪映 App，首页点<strong>「开始创作」</strong>（一个大大的"+"号）</li>
+      <li>勾选要用的所有视频片段（豆包生成的几段）</li>
+      <li>点右下角<strong>「添加」</strong></li>
+    </ol>
+
+    <h4 style="color:var(--primary);">第 2 步：调整顺序和长度</h4>
+    <ul>
+      <li>📍 <strong>调顺序：</strong>长按一段视频，拖动到想要的位置</li>
+      <li>✂️ <strong>剪短：</strong>选中片段，拖动两端的白色把手</li>
+      <li>🗑️ <strong>删除：</strong>选中片段，点底部<strong>"删除"</strong></li>
+    </ul>
+
+    <h4 style="color:var(--primary);">第 3 步：加配音</h4>
+    <ol>
+      <li>底部菜单选<strong>「音频」→「音乐」</strong></li>
+      <li>选<strong>「导入音乐」</strong>→ 从手机里找到豆包下载的配音文件</li>
+      <li>音频会出现在视频下方的时间线上</li>
+      <li>拖动调整位置，让配音对上画面</li>
+    </ol>
+
+    <h4 style="color:var(--primary);">第 4 步：加字幕（最重要！）</h4>
+    <div class="tip">
+      <strong>💡 长辈视频一定要加字幕</strong>——很多人刷视频是静音的，没字幕就看不懂。
+    </div>
+    <ol>
+      <li>底部菜单选<strong>「文字」→「识别字幕」</strong></li>
+      <li>剪映会<strong>自动</strong>把您的配音识别成字幕（识别完会显示在画面上）</li>
+      <li>检查一下有没有识别错的字，点错字就能改</li>
+      <li>调字幕样式：选<strong>白底黑字 + 大字号</strong>，长辈看着舒服</li>
+    </ol>
+
+    <h4 style="color:var(--primary);">第 5 步：加背景音乐（可选）</h4>
+    <ol>
+      <li><strong>「音频」→「音乐」→</strong>剪映自带的免费曲库</li>
+      <li>选一首温柔的纯音乐</li>
+      <li>选好后，<strong>把音量调小到 20% 左右</strong>，不要盖过配音</li>
+    </ol>
+
+    <h4 style="color:var(--primary);">第 6 步：导出</h4>
+    <ol>
+      <li>右上角点<strong>「导出」</strong></li>
+      <li>分辨率选<strong>"1080P"</strong>，帧率<strong>"30fps"</strong>（默认就行）</li>
+      <li>等待几十秒，视频会自动保存到手机相册</li>
+    </ol>
+
+    <div class="analogy">
+      <strong>打个比方：</strong>豆包好比给您送来"半成品的食材"——肉、菜、配好的料；剪映就是您家的厨房，把这些食材<strong>下锅炒、调味、装盘</strong>，最后端出一道完整的菜（视频）。
+    </div>
+
+    <h3>⚡ 三个让视频立刻变高级的小技巧</h3>
+    <ol>
+      <li><strong>开头 3 秒</strong>放最抓人的画面（不要慢慢铺垫）</li>
+      <li><strong>每个片段控制在 3-5 秒</strong>，节奏快才不会被划走</li>
+      <li><strong>结尾</strong>用一句金句或一个问句（"您觉得呢？"）引发评论</li>
+    </ol>
+
+    <!-- 第五课 测验 -->
+    <div class="quiz" id="quiz5">
+      <div class="quiz-header">
+        <span class="quiz-title">📝 第五课小测验</span>
+        <span class="quiz-progress"><span id="quiz5-progress">0 / 3</span></span>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">1. 为什么强烈建议加字幕？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>字幕显得视频有档次</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>平台要求必须加</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>很多人刷视频是静音的，没字幕就看不懂内容</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="据统计 80% 的短视频用户在公共场合静音观看，没字幕等于没说话。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">2. 加背景音乐时，音量应该怎么设？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>调到 100%，越响越好</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>调到 20% 左右，不要盖过配音</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>必须关掉，不能有音乐</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="背景音乐是「陪衬」，配音才是主角。音乐太响会盖过说话声。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. 视频开头 3 秒应该怎么处理？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>放最抓人的画面，让观众不想划走</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>放黑屏或片头，慢慢铺垫</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>放广告</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="短视频的「黄金 3 秒」决定有没有人继续看。前 3 秒不抓人，后面再精彩也没人看。"></div>
+      </div>
+
+      <div class="quiz-result" id="quiz5-result">
+        <div class="score"></div>
+        <div class="comment"></div>
+        <button class="retry-btn" onclick="retryQuiz('quiz5')">再做一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第六课 -->
+  <section class="card warn-section" id="part6">
+    <h2>第六课：⚠️ 注意事项（一定要看）</h2>
+
+    <div class="lead">
+      这一课最重要——这些"坑"提前知道，能省去很多麻烦。
+    </div>
+
+    <h3>🚫 1. 不要直接用别人的照片或视频</h3>
+    <p>豆包"照片动起来"功能里，<strong>只能用自己的照片</strong>，不要随便把网上找的明星照、别人家孩子的照片传进去——这涉及肖像权，可能被举报甚至起诉。</p>
+    <div class="tip">
+      <strong>✓ 安全做法：</strong>用自己拍的照片、自己家人（家人同意）的照片，或者豆包自己生成的图片。
+    </div>
+
+    <h3>🚫 2. 不要发别人的私事</h3>
+    <p>哪怕是亲戚朋友，<strong>没经过同意</strong>就把人家的事情拍成视频发到网上，会引起家庭矛盾，严重的还可能涉及侵犯隐私。</p>
+
+    <h3>🚫 3. 不要相信"AI 拍视频能赚大钱"的广告</h3>
+    <p>网上有很多卖<strong>"AI 视频带货课程"</strong>"AI 视频副业培训"的，动辄几千上万。<strong>大部分是割韭菜的</strong>，初学者千万别交学费。</p>
+    <div class="warn">
+      <strong>⚠️ 一句话识别：</strong>凡是说<strong>"轻松日入 XXXX 元""零基础月赚过万"</strong>的，<strong>100% 是骗局</strong>。真的能这么赚钱，他自己闷声发财就好了，干嘛教您？
+    </div>
+
+    <h3>🚫 4. AI 生成的画面可能有 BUG</h3>
+    <p>豆包生成的视频里，<strong>人物的手指可能多一根</strong>、<strong>字可能写得歪歪扭扭</strong>、<strong>背景可能突然变形</strong>。这是 AI 还不完美。</p>
+    <ul>
+      <li>✓ <strong>避免特写手部</strong>——尽量让人物的手在画面里不要太显眼</li>
+      <li>✓ <strong>避免大段文字</strong>——AI 写字常出错，用剪映加字幕代替</li>
+      <li>✓ <strong>多生成几次</strong>——一次不满意，重新生成往往会更好</li>
+    </ul>
+
+    <h3>🚫 5. 平台违规高发的几个雷区</h3>
+    <table style="width:100%;border-collapse:collapse;margin:14px 0;">
+      <thead>
+        <tr style="background:var(--warn-light);">
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">雷区</th>
+          <th style="padding:10px;border:1px solid var(--border);text-align:left;">后果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:10px;border:1px solid var(--border);">医疗、治病、养生类</td><td style="padding:10px;border:1px solid var(--border);">限流，多次违规会封号</td></tr>
+        <tr style="background:#fafafa;"><td style="padding:10px;border:1px solid var(--border);">引导加微信/转账</td><td style="padding:10px;border:1px solid var(--border);">直接判违规</td></tr>
+        <tr><td style="padding:10px;border:1px solid var(--border);">露脸出现未成年人</td><td style="padding:10px;border:1px solid var(--border);">必须打码，否则被举报</td></tr>
+        <tr style="background:#fafafa;"><td style="padding:10px;border:1px solid var(--border);">未标"AI 生成"的虚假人物</td><td style="padding:10px;border:1px solid var(--border);">2025 年起平台强制标注</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <strong>⚠️ 重要：</strong>2025 年 9 月起，<strong>抖音和视频号要求 AI 生成的视频必须明确标注</strong>。发视频时勾选<strong>"内容含 AI 生成"</strong>选项，否则会被限流或下架。
+    </div>
+
+    <h3>✅ 安全做视频的"三必三不"</h3>
+    <div class="prompt-box" style="background:#e6fffa;border-left-color:#2c7a7b;">
+      <strong>三必：</strong><br>
+      ✓ 必须自己有版权的素材<br>
+      ✓ 必须标注"AI 生成"<br>
+      ✓ 必须经过当事人同意<br><br>
+      <strong>三不：</strong><br>
+      ✗ 不发医疗养生<br>
+      ✗ 不引流加微信<br>
+      ✗ 不轻信付费课程
+    </div>
+
+    <!-- 第六课 测验 -->
+    <div class="quiz" id="quiz6">
+      <div class="quiz-header">
+        <span class="quiz-title">📝 第六课小测验</span>
+        <span class="quiz-progress"><span id="quiz6-progress">0 / 3</span></span>
+      </div>
+
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. 看到"零基础日入 5000 元的 AI 视频课"广告，应该怎么办？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>赶紧报名，怕错过机会</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>100% 是骗局，直接划过、举报</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>先付一点试试看</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="凡是号称「轻松快速大额收入」的培训广告都是骗局。真能赚钱的方法不会公开卖。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">2. 2025 年起，发布 AI 生成的视频要怎么做？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>必须明确标注"内容含 AI 生成"</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>悄悄发，不要让人知道是 AI</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>没有任何要求</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="抖音和视频号都已经要求 AI 生成的内容必须明确标注，不标会被限流甚至下架。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">3. 用豆包"照片动起来"功能，可以用哪些照片？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>从网上随便下载的明星照</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>邻居家孩子的照片（没问过家长）</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>自己拍的、家人同意的照片，或 AI 生成的图</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="未经同意使用他人肖像可能被举报甚至起诉。安全做法是用自己的素材。"></div>
+      </div>
+
+      <div class="quiz-result" id="quiz6-result">
+        <div class="score"></div>
+        <div class="comment"></div>
+        <button class="retry-btn" onclick="retryQuiz('quiz6')">再做一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第七课 -->
+  <section class="card" id="part7">
+    <h2>第七课：发布到抖音和视频号</h2>
+
+    <div class="lead">
+      视频做好了，怎么发出去让人看到？抖音和视频号操作差不多，跟着步骤来。
+    </div>
+
+    <h3>📲 发布到抖音</h3>
+    <ol>
+      <li>打开<strong>抖音 App</strong>，点底部<strong>「+」号</strong></li>
+      <li>选<strong>「相册」</strong>→ 找到刚才剪映导出的视频 → 点<strong>「下一步」</strong></li>
+      <li>这一步可以再加滤镜/特效（一般不用）→<strong>「下一步」</strong></li>
+      <li>写标题（重要！）：
+        <ul>
+          <li>15-30 字，开头要抓人</li>
+          <li>结尾可以加 2-3 个话题标签：<strong>#怀旧 #家庭 #老年生活</strong></li>
+        </ul>
+      </li>
+      <li>勾选<strong>「内容含 AI 生成」</strong>（在发布页往下翻能找到）</li>
+      <li>点<strong>「发布」</strong></li>
+    </ol>
+
+    <h3>📲 发布到视频号</h3>
+    <ol>
+      <li>打开<strong>微信</strong> → 底部<strong>「发现」</strong> → 点<strong>「视频号」</strong></li>
+      <li>第一次用，先按提示<strong>开通自己的视频号</strong>（用微信账号即可，免费）</li>
+      <li>开通后，右上角<strong>相机图标</strong> → <strong>「从相册选择」</strong></li>
+      <li>选刚才的视频 → 写描述（和抖音类似）</li>
+      <li>勾选<strong>「内容含 AI 生成」</strong></li>
+      <li>点<strong>「发表」</strong></li>
+    </ol>
+
+    <div class="tip">
+      <strong>💡 抖音 vs 视频号的区别：</strong>
+      <ul style="margin:6px 0 0;">
+        <li><strong>抖音</strong>：陌生人能刷到，<strong>涨粉快</strong>，年轻人多</li>
+        <li><strong>视频号</strong>：靠微信朋友圈传播，<strong>亲友看到多</strong>，长辈观众多</li>
+        <li><strong>建议</strong>：同一个视频两边都发，覆盖面更广</li>
+      </ul>
+    </div>
+
+    <h3>🚀 让视频更多人看到的 5 个技巧</h3>
+    <ol>
+      <li><strong>标题问句</strong>："您家也这样吗？""谁还记得这个？"</li>
+      <li><strong>加 3-5 个话题标签</strong>，让平台知道推给谁看</li>
+      <li><strong>发布时间</strong>：抖音晚上 7-10 点最好；视频号中午 12-1 点、晚上 8-9 点</li>
+      <li><strong>积极回复评论</strong>，前几条评论很关键，能带动更多人评论</li>
+      <li><strong>坚持发</strong>——一周至少 2-3 条，平台才会持续推</li>
+    </ol>
+
+    <h3>❓ 常见问题</h3>
+
+    <details>
+      <summary><strong>Q1：发了几条都没人看，是不是被屏蔽了？</strong></summary>
+      <p>新账号都有"流量培养期"，前 10 条视频可能只有几十个赞。<strong>坚持发，不要换号</strong>。账号"养熟"了，平台会增加推荐。</p>
+    </details>
+
+    <details>
+      <summary><strong>Q2：可以同一个视频发到抖音、视频号、快手吗？</strong></summary>
+      <p>可以。建议每个平台<strong>稍微改一下标题和封面</strong>，避免被判定为"完全搬运"。</p>
+    </details>
+
+    <details>
+      <summary><strong>Q3：视频里出现了二维码 / 微信号会怎么样？</strong></summary>
+      <p>会被<strong>限流甚至下架</strong>。抖音和视频号都不允许往站外引流。想让人加微信，<strong>放在评论区</strong>或私信也不行——平台都能识别。</p>
+    </details>
+
+    <details>
+      <summary><strong>Q4：用豆包做的视频，会被平台一眼看出"是 AI"吗？</strong></summary>
+      <p>会的。抖音、视频号都有 AI 内容识别系统。<strong>不要侥幸不标注，一旦被发现，账号会被处罚</strong>。主动勾选"含 AI 生成"反而不会被惩罚。</p>
+    </details>
+
+    <details>
+      <summary><strong>Q5：豆包额度用完了怎么办？</strong></summary>
+      <p>等明天自动重置。或者：<strong>① 试试即梦 App</strong>（同样字节出品，也有免费额度）；<strong>② 用文心一格、通义万相</strong>等其他国产 AI，免费额度互不冲突。</p>
+    </details>
+
+    <div class="tip" style="margin-top:24px;">
+      <strong>🎉 恭喜！</strong>读到这里您已经掌握了用 AI 做短视频的全套基本功。现在就打开豆包 App，试着做您的第一个视频吧——做完发给我们看看！
+    </div>
+
+    <!-- 第七课 测验 -->
+    <div class="quiz" id="quiz7">
+      <div class="quiz-header">
+        <span class="quiz-title">📝 第七课小测验（最后一关）</span>
+        <span class="quiz-progress"><span id="quiz7-progress">0 / 3</span></span>
+      </div>
+
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. 发布到抖音时，"内容含 AI 生成"这个选项应该？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>千万别勾选，会被限流</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>必须勾选，否则被发现会处罚</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>勾不勾都无所谓</button>
+        <div class="quiz-feedback" data-correct-letter="B" data-explain="主动标注反而保护账号；不标注被系统识别出来才会被处罚。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">2. 新账号发了几条视频没人看，最好的做法是？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>赶紧注销账号重新注册</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>买流量推广</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>坚持发，前 10 条都是培养期</button>
+        <div class="quiz-feedback" data-correct-letter="C" data-explain="新号都有冷启动期，坚持稳定输出才能让平台「认识」您的内容定位。"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. 想让视频里的微信号让人加您，怎么做？</div>
+        <button class="quiz-opt" data-idx="0" onclick="answerQuiz(this)"><span class="letter">A</span>都不行，平台禁止站外引流，会被限流</button>
+        <button class="quiz-opt" data-idx="1" onclick="answerQuiz(this)"><span class="letter">B</span>把微信号直接写在视频里</button>
+        <button class="quiz-opt" data-idx="2" onclick="answerQuiz(this)"><span class="letter">C</span>放在评论区第一条</button>
+        <div class="quiz-feedback" data-correct-letter="A" data-explain="抖音、视频号都明确禁止站外引流。视频里、评论区、私信都不行，系统都能识别。"></div>
+      </div>
+
+      <div class="quiz-result" id="quiz7-result">
+        <div class="score"></div>
+        <div class="comment"></div>
+        <button class="retry-btn" onclick="retryQuiz('quiz7')">再做一次</button>
+      </div>
+    </div>
+  </section>
+
+  <footer style="text-align:center;padding:20px;color:var(--muted);font-size:16px;">
+    <p>📺 学完这份指南，您就是家里的"AI 视频小能手"了</p>
+    <p style="margin-top:8px;">遇到问题随时回来翻一翻 · 多练习是最好的老师</p>
+  </footer>
+
+</div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+
+<script>
+  // 字号切换 + 记住用户选择
+  function setFont(cls) {
+    document.body.classList.remove('font-large', 'font-xlarge');
+    if (cls) document.body.classList.add(cls);
+    try { localStorage.setItem('aiGuideFont', cls); } catch(e) {}
+  }
+  try {
+    var saved = localStorage.getItem('aiGuideFont');
+    if (saved) document.body.classList.add(saved);
+  } catch(e) {}
+
+  // 回到顶部按钮
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) backTop.classList.add('visible');
+    else backTop.classList.remove('visible');
+  }, { passive: true });
+
+  // 小测验交互逻辑
+  function answerQuiz(btn) {
+    var qDiv = btn.closest('.quiz-q');
+    if (qDiv.dataset.done === '1') return; // 防止重复点击
+    qDiv.dataset.done = '1';
+
+    var correctIdx = parseInt(qDiv.dataset.correct, 10);
+    var clickedIdx = parseInt(btn.dataset.idx, 10);
+    var opts = qDiv.querySelectorAll('.quiz-opt');
+    var fb = qDiv.querySelector('.quiz-feedback');
+
+    opts.forEach(function(o, i) {
+      o.disabled = true;
+      if (i === correctIdx) o.classList.add('correct');
+      else if (i === clickedIdx) o.classList.add('wrong');
+    });
+
+    var explain = fb.dataset.explain;
+    var correctLetter = fb.dataset.correctLetter;
+    if (clickedIdx === correctIdx) {
+      fb.classList.add('right', 'show');
+      fb.innerHTML = '<strong>✓ 答对了！</strong>' + explain;
+      qDiv.dataset.result = '1';
+    } else {
+      fb.classList.add('wrong-fb', 'show');
+      fb.innerHTML = '<strong>✗ 这道题不太对</strong>正确答案是 <strong style="display:inline">' + correctLetter + '</strong>。<br>' + explain;
+      qDiv.dataset.result = '0';
+    }
+
+    // 更新进度
+    var quizDiv = qDiv.closest('.quiz');
+    var quizId = quizDiv.id;
+    var allQ = quizDiv.querySelectorAll('.quiz-q');
+    var doneCount = 0, rightCount = 0;
+    allQ.forEach(function(q) {
+      if (q.dataset.done === '1') {
+        doneCount++;
+        if (q.dataset.result === '1') rightCount++;
+      }
+    });
+    var progEl = document.getElementById(quizId + '-progress');
+    if (progEl) progEl.textContent = doneCount + ' / ' + allQ.length;
+
+    // 全部答完显示结果
+    if (doneCount === allQ.length) {
+      var resultEl = document.getElementById(quizId + '-result');
+      var score = resultEl.querySelector('.score');
+      var comment = resultEl.querySelector('.comment');
+      score.textContent = '本章得分：' + rightCount + ' / ' + allQ.length;
+      var msg;
+      if (rightCount === allQ.length) msg = '🎉 全对！您已经完全掌握本章内容。';
+      else if (rightCount >= 2) msg = '👍 不错！把错的那题再看一遍解释，就完美了。';
+      else msg = '💪 别灰心，回到本章再读一遍重点，然后点「再做一次」。';
+      comment.textContent = msg;
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    }
+  }
+
+  function retryQuiz(quizId) {
+    var quizDiv = document.getElementById(quizId);
+    var allQ = quizDiv.querySelectorAll('.quiz-q');
+    allQ.forEach(function(q) {
+      q.dataset.done = '';
+      q.dataset.result = '';
+      q.querySelectorAll('.quiz-opt').forEach(function(o) {
+        o.disabled = false;
+        o.classList.remove('correct', 'wrong');
+      });
+      var fb = q.querySelector('.quiz-feedback');
+      fb.classList.remove('show', 'right', 'wrong-fb');
+      fb.innerHTML = '';
+    });
+    var progEl = document.getElementById(quizId + '-progress');
+    if (progEl) progEl.textContent = '0 / ' + allQ.length;
+    document.getElementById(quizId + '-result').classList.remove('show');
+    quizDiv.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+</script>
+</body>
+</html>
